@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo"><a href="#home">JA</a></div>
+
+    <nav class="nav-links">
+        <ul>
+           <a href="#home">Home</a>
+           <a href="#about">About</a>
+           <a href="#skills">Skills</a>
+           <a href="#interests">Interests</a>
+           <a href="#contact">Contact</a>
+        </ul>
+    </nav>
+
+    <a href="#contact" class="talk-btn">Let's Talk</a>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-left">
+        <h2><a href="#">Hello, i'm</a></h2>
+        <h1><a href="#">Janelle Anica<span>.</span></a></h1>
+        <p>Aspiring Media Producer | Student</p>
+
+        <a href="#about" class="btn-outline">READ MORE</a>
+    </div>
+
+    <div class="hero-center">
+        <a href="#"><img src="assets/profile-main.jpg"></a>
+    </div>
+
+    <div class="hero-right">
+        <h4><a href="#">INTRODUCTION</a></h4>
+        <h2><a href="#">BSIT MMA <br>1ST YEAR STUDENT</a></h2>
+        <p><a href="#"> I am a student at University of Dagupan, currently taking BSIT major in MMA.</a></p>
+    </div>
+</section>
+
+<!-- ABOUT ME --> 
+<section id="about" class="about card">
+  <div class="about-img">
+    <img src="assets/profile-alt.jpg">
+  </div>
+
+  <div class="about-text">
+    <h4>ABOUT ME</h4>
+    <h2>Get to know me!</h2>
+    <p>
+      I am a freshman student currently taking a Bachelor of Science in Information Technology, majoring in Multimedia Arts and Animation. 
+      However, last semester, my major was Web and Mobile App Development because my parents forced me to take it. I decided to change my 
+      major because i'm into video and media production, and I love filmmaking, video editing, and acting.
+    </p>
+
+    <div class="info">
+      <div>Age<br><span>18</span></div>
+      <div>Email<br><span>janelleanicagarcia@gmail.com</span></div>
+      <div>Location<br><span>Philippines</span></div>
+    </div>
+  </div>
+</section>
+
+<!--SKILLS-->
+<section id="skills" class="skills">
+    <h1>My Skills</h1>
+
+    <div class="skills-grid">
+
+        <div class="skill-box">Graphic Design</div>
+        <div class="skill-box">Video Edting</div>
+        <div class="skill-box">Cinematography Basics</div>
+        <div class="skill-box">Web Development</div>
+
+    </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests" class="interests">
+    <h1>My Interests</h1>
+    <div class="interests-container">
+        <div class="left">
+            <button onclick="showCategory('all')">All</button>
+            <button onclick="showCategory('watching')">Watching</button>
+            <button onclick="showCategory('reading')">Reading</button>
+            <button onclick="showCategory('playing')">Playing</button>
+        </div>
+        <div class="right" id="gallery"></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+
+    <section class="contact">
+  <h1>Contact Me</h1>
+
+  <div class="contact-box">
+
+    <!-- LEFT -->
+    <div class="contact-left">
+  <h3>Contact Info</h3>
+
+  <p>
+    Email: 
+    <a href="mailto:janelleanicagarcia@gmail.com">
+      janelleanicagarcia@gmail.com
+    </a>
+  </p>
+
+  <p>
+    Phone: 
+    <a href="tel:+639631571819">
+      +63 963 157 1819
+    </a>
+  </p>
+
+  <p>
+    Address: 
+    <a href="https://maps.app.goo.gl/trX4PpfR9SBkr93W7" target="_blank">
+      Dagupan City, Pangasinan
+    </a>
+  </p>
+
+  <h3>Social Handles</h3>
+
+  <p>
+    Instagram: 
+    <a href="https://instagram.com/cayyeaa._?igsh=MXNjNGF0ZmV1Y2Vodg==" target="_blank">
+      cayyeaa._
+    </a>
+  </p>
+
+  <p>
+    Facebook: 
+    <a href="https://www.facebook.com/janelle.anica.garcia.2025" target="_blank">
+      Janelle Anica Garcia
+    </a>
+  </p>
+</div>
+
+    <!-- RIGHT -->
+    <div class="contact-right">
+      <form>
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Message"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const images = {    
+    watching: ['assets/w1.jpg','assets/w2.jpg','assets/w3.jpg','assets/w4.jpg','assets/w5.jpg','assets/w6.jpg'],    
+    reading: ['assets/r1.jpg','assets/r2.jpg','assets/r3.jpg','assets/r4.jpg','assets/r5.jpg','assets/r6.jpg'],    
+    playing: ['assets/p1.jpg','assets/p2.jpg', 'assets/p3.jpg','assets/p4.jpg']
+};
+
+function showCategory(category) {    
+  const gallery = document.getElementById('gallery');    
+    gallery.innerHTML = '';
+      if (category === 'all') {        
+    Object.values(images).flat().forEach(src => addImg(src));
+      } else {        
+    images[category].forEach(src => addImg(src));
+      }
+}
+
+function addImg(src) {    
+  const img = document.createElement('img');    
+     img.src = src;    
+    gallery.appendChild(img);
+}
+</script>
+
+</body>
+</html>
